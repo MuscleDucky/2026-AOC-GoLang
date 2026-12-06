@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func loadFile(filename string) []string {
+func LoadFile(filename string) []string {
 	input, err := os.ReadFile("inputs/" + filename)
 	if err != nil {
 		panic(err)
