@@ -79,10 +79,10 @@ func findFurthestWaypoint(curPos waypointNum, curCommandMap map[waypointNum]int)
 	waypointDistances := make([]pair, 0)
 	for key := range curCommandMap {
 		if len(curCommandMap) == 1 {
-			distance := int(curPos-key+6) % 6
+			distance := (int(key) - int(curPos) + 6) % 6
 			return key, distance
 		}
-		distance := int(curPos-key+6) % 6
+		distance := (int(key) - int(curPos) + 6) % 6
 		waypointDistances = append(waypointDistances, pair{
 			Key:   key,
 			Value: distance,
